@@ -1,0 +1,10 @@
+services:
+  detector:
+    build: .
+    volumes:
+      - ./videos:/app/videos
+      - ./output:/app/output
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+    command: ["--video", "videos/video1.mp4", "--output", "output/output.mp4"]
